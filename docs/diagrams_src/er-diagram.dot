@@ -1,0 +1,14 @@
+digraph ER {
+  rankdir=LR; nodesep=0.8; ranksep=1.4;
+  graph [fontname="DejaVu Sans", fontsize=12, dpi=150, pad=0.3];
+node  [fontname="DejaVu Sans", fontsize=11];
+edge  [fontname="DejaVu Sans", fontsize=10];
+  node [shape=record, style=filled, fillcolor="#FFFFFF"];
+  categories [label="{categories|PK  id : INTEGER\l    name : TEXT  UNIQUE NOT NULL\l}", fillcolor="#E8F0FE"];
+  tools [label="{tools|PK  id : INTEGER\l    name : TEXT NOT NULL\l    inventory_number : TEXT  UNIQUE NOT NULL\lFK  category_id : INTEGER NOT NULL\l    required_level : INTEGER  CHECK 1..3\l    status : TEXT  CHECK (AVAILABLE, ISSUED,\l              MAINTENANCE, WRITTEN_OFF)\l}", fillcolor="#E8F0FE"];
+  employees [label="{employees|PK  id : INTEGER\l    full_name : TEXT NOT NULL\l    personnel_number : TEXT  UNIQUE NOT NULL\l    position : TEXT NOT NULL\l    access_level : INTEGER  CHECK 1..3\l    is_active : INTEGER  CHECK 0/1\l}", fillcolor="#E8F0FE"];
+  issues [label="{issues|PK  id : INTEGER\lFK  tool_id : INTEGER NOT NULL\lFK  employee_id : INTEGER NOT NULL\l    issued_on : TEXT NOT NULL (ISO дата)\l    due_on : TEXT NOT NULL\l    returned_on : TEXT  NULL\l    status : TEXT  CHECK (ACTIVE, RETURNED)\l}", fillcolor="#E8F0FE"];
+  categories -> tools [dir=both, arrowtail=tee, arrowhead=crow, label="1 : N"];
+  tools -> issues     [dir=both, arrowtail=tee, arrowhead=crow, label="1 : N"];
+  employees -> issues [dir=both, arrowtail=tee, arrowhead=crow, label="1 : N"];
+}

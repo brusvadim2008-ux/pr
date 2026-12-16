@@ -1,0 +1,27 @@
+digraph UC {
+  rankdir=LR; splines=true;
+  graph [fontname="DejaVu Sans", fontsize=12, dpi=150, pad=0.3];
+node  [fontname="DejaVu Sans", fontsize=11];
+edge  [fontname="DejaVu Sans", fontsize=10];
+  keeper  [label="Комірник\n(адміністратор)", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  worker  [label="Працівник\nмайстерні", shape=box, style="rounded,filled", fillcolor="#E8F0FE"];
+  subgraph cluster_sys {
+    label="Система обліку інструментів майстерні"; style=rounded; color="#555555";
+    node [shape=ellipse, style=filled, fillcolor="#FFFBE6"];
+    uc1 [label="Реєструвати\nінструменти"];
+    uc2 [label="Керувати категоріями"];
+    uc3 [label="Реєструвати та\nредагувати працівників"];
+    uc4 [label="Блокувати /\nрозблоковувати працівника"];
+    uc5 [label="Змінювати статус\n(обслуговування, списання)"];
+    uc6 [label="Видати інструмент"];
+    uc7 [label="Прийняти інструмент\n(повернення)"];
+    uc8 [label="Перевірити доступність\nінструмента"];
+    uc9 [label="Шукати, фільтрувати,\nсортувати інструменти"];
+    uc10 [label="Переглядати історію\nта прострочені видачі"];
+  }
+  keeper -> uc1; keeper -> uc2; keeper -> uc3; keeper -> uc4; keeper -> uc5;
+  keeper -> uc6; keeper -> uc7; keeper -> uc10;
+  keeper -> uc8; keeper -> uc9;
+  worker -> uc9; worker -> uc8;
+  uc6 -> uc8 [style=dashed, label="«include»"];
+}
